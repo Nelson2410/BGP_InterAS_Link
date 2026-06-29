@@ -1,0 +1,45 @@
+all:
+  children:
+    abidjan:
+      vars:
+        bgp_as: 37550
+        igp_protocol: eigrp
+        eigrp_as: 100
+      hosts:
+        RR-1:
+          ansible_host: 10.255.0.1
+          is_route_reflector: true
+        RR-2:
+          ansible_host: 10.255.0.2
+          is_route_reflector: true
+        RA-1:
+          ansible_host: 41.66.0.1
+          is_asbr: true
+        RA-2:
+          ansible_host: 41.66.0.2
+          is_asbr: true
+        RA-3:
+          ansible_host: 41.66.0.3
+        RA-4:
+          ansible_host: 41.66.0.4
+        RA-5:
+          ansible_host: 41.66.0.5
+
+    bangui:
+      vars:
+        bgp_as: 328221
+        igp_protocol: ospf
+        ospf_process_id: 1
+      hosts:
+        RB-1:
+          ansible_host: 154.73.0.1
+          is_asbr: true
+        RB-2:
+          ansible_host: 154.73.0.2
+          is_asbr: true
+        RB-3:
+          ansible_host: 154.73.0.3
+        RB-4:
+          ansible_host: 154.73.0.4
+        RB-5:
+          ansible_host: 154.73.0.5

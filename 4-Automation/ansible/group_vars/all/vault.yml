@@ -1,0 +1,4 @@
+# vault.yml (Chiffré par Ansible Vault en production)
+vault_eigrp_key: "EIGRP100-AS37550-Key@123"
+vault_ospf_key: "OSPF-AS328221@Key123"
+vault_bgp_password: "AS-AS@KeyAcces123"

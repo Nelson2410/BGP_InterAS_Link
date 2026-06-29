@@ -1,0 +1,6 @@
+---
+- name: Deploy IGP (EIGRP/OSPF)
+  hosts: all
+  become: yes
+  roles:
+    - igp

@@ -1,0 +1,46 @@
+# 1. Configuration pour EIGRP (Abidjan)
+- name: Configurer le Key-Chain EIGRP (MD5)
+  cisco.ios.ios_key_chains:
+    config:
+      - name: EIGRP-AUTH
+        keys:
+          - key_id: 1
+            key_string: "{{ vault_eigrp_key }}"
+  when: igp_protocol == 'eigrp'
+
+- name: Activer EIGRP 100 sur les interfaces avec Authentification
+  cisco.ios.ios_config:
+    lines:
+      - ip authentication mode eigrp {{ eigrp_as }} md5
+      - ip authentication key-chain eigrp {{ eigrp_as }} EIGRP-AUTH
+    parents: interface {{ item }}
+  loop: "{{ eigrp_interfaces }}"
+  when: igp_protocol == 'eigrp'
+
+- name: Configurer le processus de routage EIGRP
+  cisco.ios.ios_config:
+    lines:
+      - router eigrp {{ eigrp_as }}
+      - network {{ item }}
+    loop: "{{ eigrp_networks }}"
+  when: igp_protocol == 'eigrp'
+
+# 2. Configuration pour OSPF (Bangui)
+- name: Configurer le processus OSPF et son Router-ID
+  cisco.ios.ios_config:
+    lines:
+      - router ospf {{ ospf_process_id }}
+      - router-id {{ ansible_host }}
+      - auto-cost reference-bandwidth 1000
+  when: igp_protocol == 'ospf'
+
+- name: Activer OSPF et l'authentification MD5 sur les interfaces
+  cisco.ios.ios_config:
+    lines:
+      - ip ospf {{ ospf_process_id }} area {{ item.area }}
+      - ip ospf network point-to-point
+      - ip ospf authentication message-digest
+      - ip ospf message-digest-key 1 md5 {{ vault_ospf_key }}
+    parents: interface {{ item.name }}
+  loop: "{{ ospf_interfaces }}"
+  when: igp_protocol == 'ospf'

@@ -1,0 +1,58 @@
+# 1. Configuration de base et iBGP
+- name: Configurer le processus BGP et les voisins iBGP
+  cisco.ios.ios_config:
+    lines:
+      - router bgp {{ bgp_as }}
+      - bgp router-id {{ ansible_host }}
+      - neighbor {{ item.ip }} remote-as {{ bgp_as }}
+      - neighbor {{ item.ip }} update-source Loopback0
+      - neighbor {{ item.ip }} description {{ item.desc }}
+    loop: "{{ ibgp_neighbors }}"
+
+# 2. Configuration spécifique ASBR (eBGP + Next-Hop-Self)
+- name: Configurer les voisins eBGP et GTSM (Uniquement sur ASBR)
+  cisco.ios.ios_config:
+    lines:
+      - neighbor {{ item.ip }} remote-as {{ item.remote_as }}
+      - neighbor {{ item.ip }} description {{ item.desc }}
+      - neighbor {{ item.ip }} password {{ vault_bgp_password }}
+      - neighbor {{ item.ip }} ttl-security hops 1
+    parents: router bgp {{ bgp_as }}
+  loop: "{{ ebgp_peers }}"
+  when: is_asbr | default(false)
+
+# 3. Activation des voisins sous la famille d'adresses IPv4
+- name: Activer les fonctionnalités dans Address-Family IPv4
+  cisco.ios.ios_config:
+    lines:
+      - address-family ipv4 unicast
+      - neighbor {{ item.ip }} activate
+      # Appliquer le next-hop-self depuis les ASBR vers l'interne
+      - "{% if is_asbr | default(false) %}neighbor {{ item.ip }} next-hop-self{% endif %}"
+      # Déclarer les clients sur les Route Reflectors
+      - "{% if is_route_reflector | default(false) and item.is_client | default(false) %}neighbor {{ item.ip }} route-reflector-client{% endif %}"
+    parents: router bgp {{ bgp_as }}
+  loop: "{{ ibgp_neighbors }}"
+
+# 4. Redistribution
+- name: Configurer la redistribution IGP vers BGP
+  cisco.ios.ios_config:
+    lines:
+      - address-family ipv4 unicast
+      - redistribute eigrp {{ eigrp_as }}
+    parents: router bgp {{ bgp_as }}
+  when: igp_protocol == 'eigrp'
+
+- name: Configurer la redistribution BGP vers IGP (EIGRP)
+  cisco.ios.ios_config:
+    lines:
+      - router eigrp {{ eigrp_as }}
+      - redistribute bgp {{ bgp_as }} metric 10000 100 255 1 1500
+  when: igp_protocol == 'eigrp'
+
+- name: Configurer la redistribution OSPF/BGP (Bangui)
+  cisco.ios.ios_config:
+    lines:
+      - router ospf {{ ospf_process_id }}
+      - redistribute bgp {{ bgp_as }} subnets metric-type 1
+  when: igp_protocol == 'ospf'

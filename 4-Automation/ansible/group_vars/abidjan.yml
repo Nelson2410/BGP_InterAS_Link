@@ -1,0 +1,34 @@
+# Variables de groupe pour le site d'Abidjan (AS 37550)
+bgp_as: 37550
+igp_protocol: eigrp
+eigrp_as: 100
+
+# Réseaux EIGRP globaux à annoncer
+eigrp_networks:
+  - "10.0.225.0 0.0.0.255"
+  - "10.255.0.0 0.0.0.255"
+  - "41.66.0.0 0.0.255.255"
+
+# Définition par défaut des voisins iBGP pour les clients et RRs d'Abidjan
+ibgp_neighbors:
+  - ip: "10.255.0.1"
+    desc: "iBGP vers RR-1"
+    is_client: true
+  - ip: "10.255.0.2"
+    desc: "iBGP vers RR-2"
+    is_client: true
+  - ip: "41.66.0.1"
+    desc: "iBGP vers RA-1 (ASBR)"
+    is_client: true
+  - ip: "41.66.0.2"
+    desc: "iBGP vers RA-2 (ASBR)"
+    is_client: true
+  - ip: "41.66.0.3"
+    desc: "iBGP vers RA-3"
+    is_client: true
+  - ip: "41.66.0.4"
+    desc: "iBGP vers RA-4"
+    is_client: true
+  - ip: "41.66.0.5"
+    desc: "iBGP vers RA-5"
+    is_client: true

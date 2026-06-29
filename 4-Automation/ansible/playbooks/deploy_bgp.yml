@@ -1,0 +1,6 @@
+---
+- name: Deploy BGP
+  hosts: all
+  become: yes
+  roles:
+    - bgp
