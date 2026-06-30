@@ -15,16 +15,16 @@
 
 ## Table des matières
 
-[I. Auteur](#i-auteur)]
-[II. Présentation du Projet](#ii-présentation-du-projet)]
-[III. Topologie Réseau](#iii-topologie-réseau)]
-[IV. Plan d'Adressage IP & Rôles](#iv-plan-dadressage-ip--rôles)]
-[V. Matrice de sécurité](#v-matrice-de-sécurité)]
-[VI. Compétences techniques mobilisées](#vi-compétences-techniques-mobilisées)]
-[VII. Plan d'automatisation avec Ansible](#vii-plan-dautomatisation-avec-ansible)]
-[VIII. Indicateurs de réussite de l'implémentation](#viii-indicateurs-de-réussite-de-limplémentation)]
-[IX. Guide de dépannage & Commandes clés](#ix-guide-de-dépannage--commandes-clés)]
-[X. Structure du dépôt](#x-structure-du-dépôt)]
+- [I. Auteur](#i-auteur)
+- [II. Présentation du Projet](#ii-présentation-du-projet)
+- [III. Topologie Réseau](#iii-topologie-réseau)
+- [IV. Plan d'Adressage IP & Rôles](#iv-plan-dadressage-ip--rôles)
+- [V. Matrice de sécurité](#v-matrice-de-sécurité)
+- [VI. Compétences techniques mobilisées](#vi-compétences-techniques-mobilisées)
+- [VII. Plan d'automatisation avec Ansible](#vii-plan-dautomatisation-avec-ansible)
+- [VIII. Indicateurs de réussite de l'implémentation](#viii-indicateurs-de-réussite-de-limplémentation)
+- [IX. Guide de dépannage & Commandes clés](#ix-guide-de-dépannage--commandes-clés)
+- [X. Structure du dépôt](#x-structure-du-dépôt)
 
 ---
 
